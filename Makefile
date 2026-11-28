@@ -1,11 +1,14 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -std=c11 -O2 -Iinclude
 
-PROGRAMA = corretor
+ifeq ($(OS),Windows_NT)
+    PROGRAMA = corretor.exe
+else
+    PROGRAMA = corretor
+endif
 
 FONTES = src/main.c src/correcao.c src/texto.c src/analise.c src/dicionario.c
-
-CABECALHOS = include/tipos.h include/correcao.h include/texto.h include/analise.h include/dicionario.h
+CABECALHOS = $(wildcard include/*.h)
 
 $(PROGRAMA): $(FONTES) $(CABECALHOS)
 	$(CC) $(CFLAGS) $(FONTES) -o $(PROGRAMA)
